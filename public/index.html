@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Local Agent Desk</title>
+  <style>
+    :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#1d2530;background:#f5f7fa;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh}.shell{display:grid;grid-template-columns:278px 1fr;min-height:100vh}.side{background:#101923;color:#eaf0f5;padding:24px 18px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:700}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#7c72f1,#31b9ad);display:grid;place-items:center;color:#fff;font-size:17px}.tag{font-size:11px;color:#94a5b5;letter-spacing:.13em;text-transform:uppercase;margin:0 0 9px}.side-card{border:1px solid #263644;background:#17232e;border-radius:13px;padding:14px}.side-card p{margin:0;color:#b7c3ce;font-size:12px;line-height:1.55}.side-card strong{color:#eef4fa}.side-actions{display:grid;gap:8px}.side button{width:100%;text-align:left}.spacer{flex:1}.local-note{font-size:11px;color:#92a4b2;line-height:1.55}.main{display:flex;flex-direction:column;min-width:0;height:100vh}.top{height:72px;border-bottom:1px solid #e2e7ed;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 28px}.top-title{font-size:14px;font-weight:650}.status{display:flex;align-items:center;gap:8px;color:#5e6c79;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#a7b1bb}.dot.ok{background:#23a576}.workspace-row{padding:15px 26px;background:#fff;border-bottom:1px solid #e9edf1;display:flex;align-items:center;gap:10px}.path{flex:1;min-width:0;color:#526170;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.path.empty{color:#97a2ad}.content{flex:1;overflow:auto;padding:26px max(24px,calc((100% - 940px)/2));display:flex;flex-direction:column;gap:20px}.welcome{margin:auto;max-width:520px;text-align:center;color:#536271;padding:30px 0}.welcome h1{font-size:26px;color:#202a36;margin:0 0 10px;letter-spacing:-.04em}.welcome p{line-height:1.6;font-size:14px}.welcome .pill{display:inline-flex;margin-top:7px}.message{max-width:820px;width:100%;border-radius:16px;padding:15px 17px;line-height:1.6;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:#e9eafc;color:#292a45;border-bottom-right-radius:5px}.message.assistant{align-self:flex-start;background:#fff;border:1px solid #e4e9ef;box-shadow:0 3px 12px #25344908;border-bottom-left-radius:5px}.message.error{background:#fff1ef;border-color:#ffd5d0;color:#9e3126}.message .meta{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#8a97a4;margin-bottom:7px;font-weight:700}.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.file-chip,.pill{font-size:11px;border-radius:999px;padding:6px 10px;background:#f0f3f6;color:#576777;border:1px solid #e4e8ed}.result-link{display:inline-flex;gap:7px;align-items:center;text-decoration:none;color:#4b4ab4;font-weight:600;font-size:12px;padding:7px 10px;background:#f5f4ff;border-radius:9px}.composer-wrap{background:#fff;border-top:1px solid #e3e8ee;padding:14px 24px 18px}.composer{max-width:940px;margin:auto;border:1px solid #dce3ea;border-radius:15px;background:#fff;box-shadow:0 5px 18px #2534490c;padding:12px}.composer textarea{width:100%;border:0;outline:0;resize:vertical;min-height:76px;font:14px/1.5 inherit;color:#202a36;padding:5px 7px}.composer textarea::placeholder{color:#9aa6b1}.composer-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.composer-tools .right{margin-left:auto}.edit-toggle{font-size:12px;color:#596878;display:flex;align-items:center;gap:7px}.edit-toggle input{accent-color:#5955d9}.edit-warning{font-size:10px;color:#9a6330;background:#fff8ee;padding:5px 8px;border-radius:7px}.btn{border:1px solid #dce3e9;background:#fff;color:#354352;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:600;transition:.15s}.btn:hover{background:#f5f7fa;border-color:#bfc9d2}.btn.primary{background:#34328f;color:white;border-color:#34328f}.btn.primary:hover{background:#27266f}.btn:disabled{opacity:.52;cursor:wait}.btn.small{padding:7px 9px}.btn.ghost-dark{background:transparent;border-color:#344553;color:#d8e0e8}.btn.ghost-dark:hover{background:#21313d}.attach-row{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 9px}.attach-chip{font-size:11px;color:#536271;background:#f1f4f7;border:1px solid #e0e6eb;border-radius:8px;padding:6px 8px;display:flex;gap:8px;align-items:center}.attach-chip button{border:0;background:none;cursor:pointer;color:#7b8894;font-size:15px;padding:0}.modal-back{position:fixed;inset:0;background:#0c1726a3;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(480px,100%);background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 90px #0003}.modal h2{margin:0 0 7px;font-size:20px}.modal p{color:#6b7884;font-size:12px;line-height:1.55;margin:0 0 18px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:11px;color:#596777;font-weight:700}.field input{width:100%;border:1px solid #d9e0e7;border-radius:9px;padding:10px 11px;font:13px inherit;outline:none}.field input:focus{border-color:#7772de;box-shadow:0 0 0 3px #7772de1b}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{font-size:11px;line-height:1.5;padding:10px 11px;border-radius:9px;background:#f2f6fa;color:#5b6a77}.notice.warn{background:#fff7e9;color:#88602b}.typing{color:#73808c;font-size:12px;padding:4px 7px}.hidden{display:none!important}@media(max-width:760px){.shell{grid-template-columns:1fr}.side{display:none}.top{padding:0 16px}.workspace-row{padding:12px 15px}.content{padding:18px 14px}.composer-wrap{padding:10px 12px 14px}.top-title{font-size:13px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><div class="logo">✳</div><span>Local Agent Desk</span></div>
+      <section><p class="tag">Workspace</p><div class="side-actions"><button id="newChat" class="btn ghost-dark">＋ New conversation</button><button id="openFolder" class="btn ghost-dark">↗ Open selected folder</button></div></section>
+      <section><p class="tag">How it works</p><div class="side-card"><p><strong>Your computer does the work.</strong><br>Claude Code runs locally in the folder you choose. This page is only the chat interface.</p></div></section>
+      <section><p class="tag">Provider</p><div class="side-card"><p id="providerSummary">FreeLLMAPI desktop default<br>http://127.0.0.1:31415</p><div style="height:12px"></div><button id="settingsBtn" class="btn ghost-dark small">Provider settings</button></div></section>
+      <div class="spacer"></div><div class="local-note">Local prototype · API key stays in memory while this app is open. Bring your own provider key.</div>
+    </aside>
+    <main class="main">
+      <header class="top"><div class="top-title">Chat with your local coding agent</div><div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Checking Claude Code…</span></div></header>
+      <div class="workspace-row"><span style="font-size:17px">▣</span><span id="workspacePath" class="path empty">Choose a folder to begin</span><button id="chooseFolder" class="btn small">Choose folder</button></div>
+      <section id="messages" class="content" aria-live="polite">
+        <div class="welcome" id="welcome"><div class="logo" style="margin:0 auto 18px;width:48px;height:48px;font-size:22px">✳</div><h1>A calmer way to use Claude Code</h1><p>Choose a working folder, connect your own API gateway, and describe the task. Start in read-only mode; turn on file edits only when you want Claude Code to make changes.</p><span class="pill">Runs on this computer</span></div>
+      </section>
+      <div class="composer-wrap">
+        <div class="composer">
+          <div id="attachmentList" class="attach-row"></div>
+          <textarea id="prompt" placeholder="Ask Claude Code to inspect a project, explain a file, or create something…"></textarea>
+          <div class="composer-tools">
+            <button id="attachBtn" class="btn small">＋ Attach files</button>
+            <input id="fileInput" type="file" multiple class="hidden" accept=".txt,.md,.csv,.json,.py,.js,.ts,.html,.css,.pdf,.png,.jpg,.jpeg,.webp,.log,.yaml,.yml,.toml,.xml">
+            <label class="edit-toggle"><input id="allowEdits" type="checkbox"> Allow file edits for this turn</label>
+            <span id="editWarning" class="edit-warning hidden">File changes will be accepted automatically.</span>
+            <span class="right"></span>
+            <button id="sendBtn" class="btn primary">Send prompt&nbsp; ↑</button>
+          </div>
+        </div>
+        <div style="max-width:940px;margin:8px auto 0;color:#8995a0;font-size:10px">Read-only mode can inspect and plan. File edits are enabled only when you check the box above. Shell commands are not auto-approved by this app.</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="settingsModal" class="modal-back" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal"><h2 id="settingsTitle">Connect your provider</h2><p>For the FreeLLMAPI desktop app, keep the default address below. Paste your own unified key into the password field. The key is held in memory and is not saved to a file.</p>
+      <div class="field"><label for="baseUrl">API base URL</label><input id="baseUrl" value="http://127.0.0.1:31415" autocomplete="url"></div>
+      <div class="field"><label for="apiKey">Your API key</label><input id="apiKey" type="password" autocomplete="new-password" placeholder="Paste key here; it will not be saved"></div>
+      <div class="field"><label for="model">Model override (optional)</label><input id="model" placeholder="Leave blank to use your gateway default"></div>
+      <div class="notice warn">Only connect to a provider URL you trust. Your key will be sent to the URL above when you use the app. Stop the app to clear the key from memory.</div>
+      <div class="modal-actions"><button id="cancelSettings" class="btn">Cancel</button><button id="saveSettings" class="btn primary">Connect</button></div>
+    </div>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+
