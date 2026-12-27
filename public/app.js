@@ -50,8 +50,10 @@
       });
     }
     async function chooseWorkspace() {
+      const btn=$('chooseFolder'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Opening…';
       try { const r=await api('/api/pick-folder',{method:'POST',body:'{}'}); if(r.folder){workspace=r.folder;localStorage.setItem('lad.workspace',workspace);$('workspacePath').textContent=workspace;$('workspacePath').classList.remove('empty');} }
       catch(e){appendMessage('error',e.message);}
+      finally { btn.disabled=false; btn.textContent='Choose folder'; }
     }
     async function setProvider() {
       const key=$('apiKey').value;
