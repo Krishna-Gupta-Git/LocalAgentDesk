@@ -1,6 +1,6 @@
 
     const $ = id => document.getElementById(id);
-    let workspace = '';
+    let workspace = localStorage.getItem('lad.workspace') || '';
     let attachments = [];
     let busy = false;
     const fmtSize = n => n < 1024 ? `${n} B` : n < 1048576 ? `${(n/1024).toFixed(0)} KB` : `${(n/1048576).toFixed(1)} MB`;
@@ -17,7 +17,8 @@
         setStatus(s.claudeAvailable, s.claudeAvailable ? `Claude Code ${s.claudeVersion}` : 'Claude Code not found on PATH');
         $('baseUrl').value = s.baseUrl;
         $('model').value = s.model;
-        if (!workspace) { workspace=s.defaultWorkspace; $('workspacePath').textContent=workspace; $('workspacePath').classList.remove('empty'); }
+        if (!workspace) { workspace=s.defaultWorkspace; localStorage.setItem('lad.workspace',workspace); $('workspacePath').textContent=workspace; $('workspacePath').classList.remove('empty'); }
+        else { $('workspacePath').textContent=workspace; $('workspacePath').classList.remove('empty'); }
         $('providerSummary').textContent = `${s.keyConfigured ? 'Provider key loaded in memory' : 'No key loaded yet'}\n${s.baseUrl}`;
         if (!s.keyConfigured) openSettings();
       } catch (e) { setStatus(false, e.message); }
@@ -49,7 +50,7 @@
       });
     }
     async function chooseWorkspace() {
-      try { const r=await api('/api/pick-folder',{method:'POST',body:'{}'}); if(r.folder){workspace=r.folder;$('workspacePath').textContent=workspace;$('workspacePath').classList.remove('empty');} }
+      try { const r=await api('/api/pick-folder',{method:'POST',body:'{}'}); if(r.folder){workspace=r.folder;localStorage.setItem('lad.workspace',workspace);$('workspacePath').textContent=workspace;$('workspacePath').classList.remove('empty');} }
       catch(e){appendMessage('error',e.message);}
     }
     async function setProvider() {

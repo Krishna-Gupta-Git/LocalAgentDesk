@@ -12,6 +12,14 @@ const PUBLIC = path.join(ROOT, 'public');
 const MAX_BODY = 24 * 1024 * 1024;
 const MAX_FILE = 18 * 1024 * 1024;
 const sessions = new Map();
+const MAX_SESSIONS = 100;
+function redact(text) {
+  if (!provider.apiKey) return text;
+  const key = provider.apiKey;
+  const masked = key.slice(0, 4) + '…' + key.slice(-2);
+  return String(text).split(key).join('[hidden key]').replace(new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), '[hidden key]');
+}
+const busyWorkspaces = new Set();
 const DEFAULT_WORKSPACE = path.join(os.homedir(), 'Documents', 'Local Agent Desk Workspace');
 fs.mkdirSync(DEFAULT_WORKSPACE, { recursive: true });
 let provider = {
@@ -170,6 +178,10 @@ function runClaude({ prompt, workspace, allowEdits, onStatus, onDelta }) {
       }
       if ((item.type === 'result' || item.type === 'system') && (item.session_id || item.sessionId)) {
         sessions.set(sessionKey, item.session_id || item.sessionId);
+        if (sessions.size > MAX_SESSIONS) {
+          const oldest = sessions.keys().next().value;
+          sessions.delete(oldest);
+        }
       }
       if (item.type === 'result') item.finalResult = item.result;
       if (item.finalResult !== undefined) finalResult = item.finalResult;
@@ -195,7 +207,7 @@ function runClaude({ prompt, workspace, allowEdits, onStatus, onDelta }) {
       if (!sessions.has(sessionKey) && code === 0) sessions.set(sessionKey, sessionId);
       if (code !== 0) {
         const detail = (stderr || `Claude Code exited with code ${code}.`).toString();
-        reject(new Error(detail.split(key).join('[hidden key]')));
+        reject(new Error(redact(detail)));
         return;
       }
       if (!streamedText && typeof finalResult === 'string' && finalResult) onDelta(finalResult);
@@ -312,6 +324,8 @@ const server = http.createServer(async (req, res) => {
       if (!provider.apiKey) return json(res, 400, { error: 'Set your provider details in Settings before sending a prompt.' });
       const body = await readBody(req);
       const workspace = resolveWorkspace(body.workspace || DEFAULT_WORKSPACE);
+      if (busyWorkspaces.has(workspace.toLowerCase())) return json(res, 409, { error: 'A request is already running for this workspace. Wait for it to finish.' });
+      busyWorkspaces.add(workspace.toLowerCase());
       const promptText = String(body.prompt || '').trim();
       if (!promptText) return json(res, 400, { error: 'Type a prompt first.' });
       const attachments = Array.isArray(body.attachments) ? body.attachments : [];
@@ -346,9 +360,10 @@ const server = http.createServer(async (req, res) => {
         streamEvent(res, 'complete', { text: result.text, changedFiles: getChangedFiles(workspace, before) });
       } catch (error) {
         const message = String(error?.message || 'Claude Code could not finish the request.');
-        streamEvent(res, 'error', { error: provider.apiKey ? message.split(provider.apiKey).join('[hidden key]') : message });
+        streamEvent(res, 'error', { error: redact(message) });
       } finally {
         clearInterval(heartbeat);
+        busyWorkspaces.delete(workspace.toLowerCase());
         if (!res.writableEnded) res.end();
       }
       return;
@@ -366,7 +381,7 @@ const server = http.createServer(async (req, res) => {
     return json(res, 404, { error: 'Not found.' });
   } catch (error) {
     const message = String(error?.message || 'Unexpected error.');
-    return json(res, 500, { error: provider.apiKey ? message.split(provider.apiKey).join('[hidden key]') : message });
+    return json(res, 500, { error: redact(message) });
   }
 });
 
